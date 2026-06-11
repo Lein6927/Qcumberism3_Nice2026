@@ -1,0 +1,213 @@
+<!doctype html>
+<!--202604進度_版面目前規劃-->
+<!--對應style2.css-->
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style2.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script>
+      // function switchMember(memberId) {
+      //   // 1. 取得所有成員頭像並移除 active 樣式
+      //   const items = document.querySelectorAll(".avatar-item");
+      //   items.forEach((item) => {
+      //     item.classList.remove("active");
+      //   });
+
+      //   // 2. 取得所有商品群組並隱藏
+      //   const groups = document.querySelectorAll(".product-group");
+      //   groups.forEach((group) => {
+      //     group.classList.remove("active");
+      //   });
+
+      //   // 3. 為點擊的頭像加上 active (使用 window.event 確保在各瀏覽器運作)
+      //   const clickedItem = window.event.currentTarget;
+      //   clickedItem.classList.add("active");
+
+      //   // 4. 顯示對應的商品組
+      //   const targetGroup = document.getElementById(memberId);
+      //   if (targetGroup) {
+      //     targetGroup.classList.add("active");
+      //   }
+      // }
+      function switchMember(memberId) {
+        const items = document.querySelectorAll(".avatar-item");
+        const groups = document.querySelectorAll(".product-group");
+        const clickedItem = window.event.currentTarget;
+        const parentContainer = document.querySelector(".member-products");
+
+        // 判斷：如果點擊的是已經「啟動」的成員，則切換回「全部顯示」
+        if (clickedItem.classList.contains("active")) {
+          // 1. 移除所有人的 active 狀態
+          items.forEach((item) => item.classList.remove("active"));
+          // 2. 移除所有商品的個別顯示
+          groups.forEach((group) => group.classList.remove("active"));
+          // 3. 讓父容器進入「全部顯示」模式
+          parentContainer.classList.add("show-all");
+        } else {
+          // 否則，執行正常的切換邏輯
+          // 1. 清除所有狀態
+          items.forEach((item) => item.classList.remove("active"));
+          groups.forEach((group) => group.classList.remove("active"));
+          parentContainer.classList.remove("show-all");
+
+          // 2. 啟動當前點擊的對象
+          clickedItem.classList.add("active");
+          const targetGroup = document.getElementById(memberId);
+          if (targetGroup) {
+            targetGroup.classList.add("active");
+          }
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <section class="member-nav">
+      <div class="container">
+        <div class="banner">
+          <!--1080px*600px 72dpi-->
+          <img src="images/2026 banner-test.jpg" alt="Banner" />
+        </div>
+        <div class="avatar-wrapper">
+          <div class="avatar-item active" onclick="switchMember('member1')">
+            <div class="circle-box">
+              <!-- <img src="成員1照片.jpg" alt="成員1" /> -->
+              <img
+                src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=400&auto=format&fit=crop"
+                alt="極簡主義者 Alex"
+              />
+            </div>
+            <span>成員名稱A</span>
+          </div>
+          <div class="avatar-item" onclick="switchMember('member2')">
+            <div class="circle-box">
+              <!-- <img src="成員2照片.jpg" alt="成員2" /> -->
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400&auto=format&fit=crop"
+                alt="街頭藝術家 Sarah"
+              />
+            </div>
+            <span>成員名稱B</span>
+          </div>
+          <div class="avatar-item" onclick="switchMember('member3')">
+            <div class="circle-box">
+              <!-- <img src="成員3照片.jpg" alt="成員3" /> -->
+              <img
+                src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=400&auto=format&fit=crop"
+                alt="數位設計師 Mike"
+              />
+            </div>
+            <span>成員名稱C</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="member-products container">
+      <div id="member1" class="product-group active">
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <img src="商品圖片網址.jpg" alt="商品名稱" />
+            </div>
+            <div class="product-info">
+              <h4>商品名稱1</h4>
+              <p>製作人:A</p>
+              <p>$ 價格</p>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <img src="商品圖片網址.jpg" alt="商品名稱" />
+            </div>
+            <div class="product-info">
+              <h4>商品名稱2</h4>
+              <p>製作人:A</p>
+              <p>$ 價格</p>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <img src="商品圖片網址.jpg" alt="商品名稱" />
+            </div>
+            <div class="product-info">
+              <h4>商品名稱3</h4>
+              <p>製作人:A</p>
+              <p>$ 價格</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="member2" class="product-group">
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <img src="商品圖片網址.jpg" alt="商品名稱" />
+            </div>
+            <div class="product-info">
+              <h4>商品名稱1</h4>
+              <p>製作人:B</p>
+              <p>$ 價格</p>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <img src="商品圖片網址.jpg" alt="商品名稱" />
+            </div>
+            <div class="product-info">
+              <h4>商品名稱2</h4>
+              <p>製作人:B</p>
+              <p>$ 價格</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="member3" class="product-group">
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <img src="商品圖片網址.jpg" alt="商品名稱" />
+            </div>
+            <div class="product-info">
+              <h4>商品名稱1</h4>
+              <p>製作人:C</p>
+              <p>$ 價格</p>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <img src="商品圖片網址.jpg" alt="商品名稱" />
+            </div>
+            <div class="product-info">
+              <h4>商品名稱2</h4>
+              <p>製作人:C</p>
+              <p>$ 價格</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+  <footer>
+    <div class="container">
+      <div class="social-links">
+        <a href="https://x.com/home" target="_blank" title="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+
+        <a href="你的Plurk連結" target="_blank" title="Plurk" class="plurk-link"
+          ><span class="plurk-icon">P</span></a
+        >
+      </div>
+      <p>&copy; 2026 黃瓜邪教</p>
+    </div>
+  </footer>
+</html>

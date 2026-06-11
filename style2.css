@@ -1,0 +1,356 @@
+/*對應page2.html*/
+/*根據裝置不同調整*/
+/* 🌟 電腦版：懸停效果 (手機觸控不會觸發，避免卡住) */
+@media (min-width: 768px) {
+  .avatar-item:hover {
+    opacity: 0.9;
+    transform: translateY(-3px);
+  }
+}
+
+/* ==========================================
+   💻 電腦版:響應式覆蓋 (螢幕大於 768px)
+   ========================================== */
+@media (min-width: 768px) {
+  /* 頭像變大，間距拉開 */
+  .avatar-wrapper {
+    gap: 40px;
+    margin-bottom: 50px;
+  }
+
+  .circle-box {
+    width: 110px; /* 電腦版視覺更大器 */
+    height: 110px;
+  }
+
+  .avatar-item span {
+    font-size: 1.05rem;
+  }
+
+  /* 商品網格變成 1 排 3 個 */
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px; /* 電腦版留白多，看起來比較高級 */
+    padding: 20px 0;
+    max-width: 1080px;
+    margin: 0 auto; /* 讓整個商品區塊在電腦螢幕正中央 */
+  }
+
+  /* 💻 電腦版卡片懸停特效 */
+  .product-card:hover {
+    transform: translateY(-6px); /* 卡片往上浮 */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); /* 加上柔和陰影 */
+    border-color: #e0e0e0;
+  }
+
+  .product-info h4 {
+    font-size: 1.1rem;
+    white-space: normal; /* 電腦版空間夠，允許折行顯示完整商品名 */
+  }
+}
+/*==電腦版基礎設定結束==*/
+
+/* ===================================================
+   📱 1. 手機版預設樣式 (螢幕小於 768px 的所有行動裝置)
+   =================================================== */
+
+/* 創作者頭像區 */
+.avatar-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 15px; /* 手機版間距小，寬度才夠 */
+  margin-bottom: 25px;
+}
+
+.avatar-item {
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.3s ease;
+  opacity: 0.6;
+}
+
+.avatar-item.active {
+  opacity: 1;
+  transform: scale(1.05); /* 選中時稍微放大 */
+}
+
+.circle-box {
+  width: 75px; /* 手機版小圓圈，剛好符合手指點擊 */
+  height: 75px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #eee;
+  margin: 0 auto 5px auto;
+}
+
+.avatar-item.active .circle-box {
+  border-color: #2ecc71; /* 選中時的綠色外框 */
+}
+
+.circle-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 商品展示網格 */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 📱 手機版固定一橫排「2」個商品 */
+  gap: 12px; /* 手機版緊湊間距 */
+  padding: 10px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-image-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #fafafa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.product-image-wrapper img,
+.product-image-wrapper iframe {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: none;
+}
+
+.product-info {
+  padding: 10px;
+}
+
+.product-info h4 {
+  margin: 0 0 5px 0;
+  font-size: 0.95rem;
+  color: #333;
+  white-space: nowrap; /* 名字太長自動變 ... 防止卡片變形 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-info p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #e74c3c;
+}
+
+/*==手機版基礎設定結束==*/
+
+/*container*/
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.container h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 60px;
+  font-weight: 700;
+}
+/*banner*/
+.banner {
+  width: 100%;
+  /* height: 90%; */
+  height: 300px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* background-image: linear-gradient(to bottom, #62a9e9 30%, #d5f8fe 70%); */
+}
+.banner img {
+  width: 100%;
+  max-width: 600px; /* 限制圖片最大寬度 */
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  display: block;
+  margin: 0 auto; /*水平置中的關鍵 */
+  border-radius: 10px;
+}
+
+/* 圓形頭像容器 */
+.avatar-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin-bottom: 40px;
+  margin-top: 40px;
+}
+
+.avatar-item {
+  cursor: pointer;
+  text-align: center;
+  transition: 0.3s;
+  opacity: 0.5; /* 非選中狀態稍微透明 */
+}
+
+.avatar-item.active {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.circle-box {
+  width: 80px; /* 手機版預設大小 */
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid transparent;
+  transition: 0.3s;
+  margin-bottom: 8px;
+}
+
+.avatar-item.active .circle-box {
+  border-color: #ff574d; /* 選中時的邊框顏色 */
+}
+
+.circle-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 商品區塊控制 */
+.product-group {
+  display: none; /* 預設全部隱藏 */
+}
+
+.product-group.active {
+  display: block; /* 只有 active 的會顯示 */
+  animation: fadeIn 0.5s ease;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+/* 商品卡片本體 */
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  border: 1px solid #eee; /* 薄邊框增加精緻感 */
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 核心：圖片容器與置中邏輯 */
+.product-image-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* 1:1 方形比例，適合大多數商品 */
+  background-color: #f5f5f5; /* 淺灰背景，模擬棚拍感 */
+  display: flex;
+  justify-content: center; /* 水平置中 */
+  overflow: hidden;
+  /*align-items: center; /* 垂直置中 */
+  /*padding: 20px; /* 留白讓圖片不會貼邊，更有展示感 */
+}
+
+.product-info {
+  /* margin-left: 15px; */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.product-info h4 {
+  /* margin-left: 15px; */
+  margin: 0px 0px 15px 0px;
+}
+
+.product-info p {
+  /* margin-left: 15px; */
+  margin-top: -5px;
+}
+
+/*--------------*/
+/* 動畫效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 電腦版放大圓圈 */
+@media (min-width: 768px) {
+  .circle-box {
+    width: 120px;
+    height: 120px;
+  }
+}
+/* 當父容器有 .show-all 時，所有的商品組都顯示出來 */
+.member-products.show-all .product-group {
+  display: block !important;
+  animation: fadeIn 0.5s ease;
+  margin-bottom: 40px; /* 讓不同人的商品組之間有點間隔 */
+}
+
+/* 原有的 active 邏輯維持不變 */
+.product-group.active {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+
+/* 讓成員頭像在「全部顯示」模式下（即無人 active 時）亮度恢復正常 */
+.avatar-item {
+  cursor: pointer;
+  text-align: center;
+  transition: 0.3s;
+  opacity: 0.8; /* 預設不要太暗 */
+}
+
+.avatar-item.active {
+  opacity: 1;
+  transform: scale(1.1);
+}
+/*--手機板--*/
+@media (min-width: 768px) {
+  .product-grid {
+    /* 每個商品最寬不超過 350px，但最多就是 3 個 */
+    grid-template-columns: repeat(3, minmax(0, 350px));
+    justify-content: center; /* 讓這三個卡片在中間 */
+    gap: 30px;
+  }
+}
+/*===================================*/
+/* 頁腳 */
+footer {
+  background-color: var(--hover-color);
+  /* color: white; */
+  color: #433131;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+  font-size: 0.9em;
+}

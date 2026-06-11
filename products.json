@@ -1,0 +1,28 @@
+
+[
+{
+    "title":"Plave-諾亞生病了？！",
+    "image": "./images/A/本子.png",
+    "price": 80,
+    "note":"介紹:講述了諾亞生病的日常小故事，A5，共10頁",
+    "author": "a"
+},
+  {
+    "title": "皮克敏貼紙-",
+    "image":"./images/B/Pikmin_貼紙_100X140mm.png",
+    "price": 40,
+    "author": "b"
+  },
+  {
+    "title": "10cm娃-手織披肩",
+    "image":"./images/C/披肩.jpg",
+    "price": 100,
+    "author": "c"
+  },
+   {
+    "title": "Plave全員貼紙",       "image":"https://drive.google.com/file/d/1WDiwJOUvhalFiBg7i_srKEztKSAr7MrI/preview",
+    "price": 50,
+    "author": "a"
+  }
+
+]

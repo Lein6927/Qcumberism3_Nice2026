@@ -1,0 +1,83 @@
+<!doctype html>
+<!--仿造2025 Nice版-->
+<!--這版主要要匯入json檔讀取資料-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer">
+    <title>Document</title>
+    <link rel="stylesheet" href="style2.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- member-nav:這個區塊展示社團成員，選擇成員商品，會顯示該成員的商品 -->
+    <section class="member-nav">
+      <div class="container">
+        <div class="banner">
+          <!--1080px*600px 72dpi-->
+          <img src="images/2026 banner-test.jpg" alt="Banner" />
+        </div>
+        <div class="avatar-wrapper">
+          <div class="avatar-item" onclick="switchMember('a')">
+            <div class="circle-box">
+              <!-- <img src="成員1照片.jpg" alt="成員1" /> -->
+              <img
+                src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=400&auto=format&fit=crop"
+                alt="極簡主義者 Alex"
+              />
+            </div>
+            <span>成員名稱A</span>
+          </div>
+          <div class="avatar-item" onclick="switchMember('b')">
+            <div class="circle-box">
+              <!-- <img src="成員2照片.jpg" alt="成員2" /> -->
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400&auto=format&fit=crop"
+                alt="街頭藝術家 Sarah"
+              />
+            </div>
+            <span>成員名稱B</span>
+          </div>
+          <div class="avatar-item" onclick="switchMember('c')">
+            <div class="circle-box">
+              <!-- <img src="成員3照片.jpg" alt="成員3" /> -->
+              <img
+                src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=400&auto=format&fit=crop"
+                alt="數位設計師 Mike"
+              />
+            </div>
+            <span>成員名稱C</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--商品展示區-->
+    <!-- <section id="products" class="member-products container"> -->
+      <!--商品區塊-->
+      <!--gem給的-->
+      <section id="products" class="member-products container">
+        <div class="product-grid"></div>
+      </section>
+      <!---->
+      <!-- <div class="product-card">
+        <div class="product-image-wrapper">
+          <img src="商品圖片網址.jpg" alt="商品名稱" />
+        </div>
+        <div class="product-info">
+          <h4>商品名稱1</h4>
+          <p>製作人:A</p>
+          <p>$ 價格</p>
+        </div>
+      </div> -->
+    </section>
+    <script src="main-test3.js"></script>
+  </body>
+  <footer>
+    <p>&copy; 2026 黃瓜邪教</p>
+  </footer>
+</html>
