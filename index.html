@@ -1,195 +1,84 @@
 <!doctype html>
-<html lang="zh-TW">
+<!--仿造2025 Nice版-->
+<!--這版主要要匯入json檔讀取資料-->
+<!--原先是page2.html-->
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>黃瓜邪教</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta name="referrer" content="no-referrer">
+    <title>Document</title>
+    <link rel="stylesheet" href="style2.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
   </head>
   <body>
-    <nav>
-      <div class="logo">黃瓜邪教</div>
-      <ul>
-        <li><a href="#creators">創作者</a></li>
-        <li><a href="#products">精選商品</a></li>
-        <!-- <li><a href="#" class="btn-small">加入我們</a></li> -->
-      </ul>
-    </nav>
-
-    <header class="hero">
-      <div class="hero-content">
-        <h1>黃瓜邪教，今天也在呱呱叫</h1>
-        <p>探索三位頂尖創作者的獨特世界，尋找觸動你心弦的專屬設計。</p>
-      </div>
-    </header>
-
-    <section id="creators" class="creators-section">
+    <!-- member-nav:這個區塊展示社團成員，選擇成員商品，會顯示該成員的商品 -->
+    <section class="member-nav">
       <div class="container">
-        <h2>遇見我們的靈魂人物</h2>
-
-        <div class="creator-grid">
-          <div class="creator-card">
-            <div class="card-image">
+        <div class="banner">
+          <!--1080px*600px 72dpi-->
+          <img src="images/2026 banner-test.jpg" alt="Banner" />
+        </div>
+        <div class="avatar-wrapper">
+          <div class="avatar-item" onclick="switchMember('a')">
+            <div class="circle-box">
+              <!-- <img src="成員1照片.jpg" alt="成員1" /> -->
               <img
                 src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=400&auto=format&fit=crop"
                 alt="極簡主義者 Alex"
               />
             </div>
-            <div class="card-content">
-              <span class="theme-tag tag-1">極簡生活</span>
-              <h3>Alex Chen</h3>
-              <p>
-                「少即是多」。Alex
-                專注於黑白灰調與流暢線條，將日常用品轉化為充滿詩意的藝術品。
-              </p>
-              <a href="#" class="btn-card">探索作品</a>
-            </div>
+            <span>成員名稱A</span>
           </div>
-
-          <div class="creator-card">
-            <div class="card-image">
+          <div class="avatar-item" onclick="switchMember('b')">
+            <div class="circle-box">
+              <!-- <img src="成員2照片.jpg" alt="成員2" /> -->
               <img
                 src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400&auto=format&fit=crop"
                 alt="街頭藝術家 Sarah"
               />
             </div>
-            <div class="card-content">
-              <span class="theme-tag tag-2">街頭潮流</span>
-              <h3>Sarah Wang</h3>
-              <p>
-                色彩斑斕、大膽叛逆。Sarah
-                將城市塗鴉與滑板文化融入服飾設計，釋放不羈的靈魂。
-              </p>
-              <a href="#" class="btn-card">查看系列</a>
-            </div>
+            <span>成員名稱B</span>
           </div>
-
-          <div class="creator-card">
-            <div class="card-image">
+          <div class="avatar-item" onclick="switchMember('c')">
+            <div class="circle-box">
+              <!-- <img src="成員3照片.jpg" alt="成員3" /> -->
               <img
                 src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=400&auto=format&fit=crop"
                 alt="數位設計師 Mike"
               />
             </div>
-            <div class="card-content">
-              <span class="theme-tag tag-3">數位未來</span>
-              <h3>Mike Lee</h3>
-              <p>
-                遊走於虛擬與現實之間。Mike 利用 3D
-                建模與生成式藝術，創造出超越想像的未來感配件。
-              </p>
-              <a href="#" class="btn-card">進入未來</a>
-            </div>
+            <span>成員名稱C</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="products" class="product-carousel-section">
-      <div class="container">
-        <h2>我們的商品</h2>
-      </div>
-
-      <div class="marquee">
-        <div class="marquee-content">
-          <div class="product-item">
-            <img
-              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=300&auto=format&fit=crop"
-              alt="商品 1"
-            />
-          </div>
-          <div class="product-item">
-            <img
-              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=300&auto=format&fit=crop"
-              alt="商品 2"
-            />
-          </div>
-          <div class="product-item">
-            <img
-              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=300&auto=format&fit=crop"
-              alt="商品 3"
-            />
-          </div>
-          <div class="product-item">
-            <img
-              src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?q=80&w=300&auto=format&fit=crop"
-              alt="商品 4"
-            />
-          </div>
-          <div class="product-item">
-            <img
-              src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=300&auto=format&fit=crop"
-              alt="商品 5"
-            />
-          </div>
-          <div class="product-item">
-            <img
-              src="https://images.unsplash.com/photo-1560343090-f0409e92791a?q=80&w=300&auto=format&fit=crop"
-              alt="商品 6"
-            />
-          </div>
-
-          <div class="product-item">
-            <img
-              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=300&auto=format&fit=crop"
-              alt="商品 1"
-            />
-          </div>
-          <div class="product-item">
-            <img
-              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=300&auto=format&fit=crop"
-              alt="商品 2"
-            />
-          </div>
-          <div class="product-item">
-            <img
-              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=300&auto=format&fit=crop"
-              alt="商品 3"
-            />
-          </div>
-          <div class="product-item">
-            <img
-              src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?q=80&w=300&auto=format&fit=crop"
-              alt="商品 4"
-            />
-          </div>
-          <div class="product-item">
-            <img
-              src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=300&auto=format&fit=crop"
-              alt="商品 5"
-            />
-          </div>
-          <div class="product-item">
-            <img
-              src="https://images.unsplash.com/photo-1560343090-f0409e92791a?q=80&w=300&auto=format&fit=crop"
-              alt="商品 6"
-            />
-          </div>
+    <!--商品展示區-->
+    <!-- <section id="products" class="member-products container"> -->
+      <!--商品區塊-->
+      <!--gem給的-->
+      <section id="products" class="member-products container">
+        <div class="product-grid"></div>
+      </section>
+      <!---->
+      <!-- <div class="product-card">
+        <div class="product-image-wrapper">
+          <img src="商品圖片網址.jpg" alt="商品名稱" />
         </div>
-      </div>
+        <div class="product-info">
+          <h4>商品名稱1</h4>
+          <p>製作人:A</p>
+          <p>$ 價格</p>
+        </div>
+      </div> -->
     </section>
-
-    <footer>
-      <div class="container">
-        <div class="social-links">
-          <a href="https://x.com/home" target="_blank" title="Twitter">
-            <i class="fab fa-twitter"></i>
-          </a>
-
-          <a
-            href="你的Plurk連結"
-            target="_blank"
-            title="Plurk"
-            class="plurk-link"
-            ><span class="plurk-icon">P</span></a
-          >
-        </div>
-        <p>&copy; 2026 黃瓜邪教</p>
-      </div>
-    </footer>
+    <script src="main-test3.js"></script>
   </body>
+  <footer>
+    <p>&copy; 2026 黃瓜邪教</p>
+  </footer>
 </html>
